@@ -50,6 +50,12 @@
             background: #f8fafc;
         }
         .img-card img { width: 100%; cursor: zoom-in; display: block; }
+        .demo-matrix { display:grid; grid-template-columns:repeat(8,1fr); gap:5px; width:min(100%,180px); margin:auto; }
+        .demo-pixel { aspect-ratio:1; border-radius:50%; background:#334155; }
+        .demo-pixel.lit { background:#facc15; box-shadow:0 0 7px #facc1566; }
+        .sim-preview { transition:transform .2s, box-shadow .2s; }
+        .sim-preview:hover { transform:translateY(-3px); box-shadow:0 16px 32px #0f172a22; }
+        @media(prefers-reduced-motion:reduce) { .sim-preview { transition:none; } .sim-preview:hover { transform:none; } }
     </style>
 </head>
 <body class="antialiased">
@@ -71,9 +77,10 @@
                     </a>
                 </div>
             </div>
-            <div class="hidden md:flex space-x-8 text-[11px] font-bold uppercase tracking-widest text-slate-500">
+            <div class="hidden md:flex space-x-5 text-[11px] font-bold uppercase tracking-widest text-slate-500">
                 <a href="#cpu" class="nav-link transition py-2">8-Bit CPU</a>
                 <a href="#fpga" class="nav-link transition py-2">FPGA Port</a>
+                <a href="#simulator" class="nav-link transition py-2">Simulator</a>
                 <a href="#snake" class="nav-link transition py-2">Snake Console</a>
                 <a href="#journey" class="nav-link transition py-2">Journey</a>
             </div>
@@ -88,6 +95,7 @@
             <p class="text-lg text-slate-600 leading-relaxed font-medium">
                 I started in high-level software, but sought to understand the abstracted layers beneath. My work explores the transition from Boolean algebra to fully functional, discrete-logic computer architecture and synthesizable RTL.
             </p>
+            <a href="#simulator" class="inline-flex items-center gap-2 mt-6 text-sm font-semibold text-blue-600 hover:text-blue-800"><i class="fa-solid fa-play text-xs"></i> Try my 8-bit computer in your browser <i class="fa-solid fa-arrow-down text-xs"></i></a>
         </div>
     </section>
 
@@ -247,6 +255,29 @@
         </div>
     </section>
 
+    <section id="simulator" class="py-20 px-6 border-b border-base scroll-mt-20">
+        <div class="max-w-5xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-10 items-center rounded-2xl border border-blue-100 bg-blue-50/40 p-6 md:p-10">
+                <div>
+                    <h2 class="text-xs font-black text-blue-600 uppercase tracking-[0.2em] mb-4 flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-600"></span> Interactive Demo</h2>
+                    <h3 class="text-3xl font-bold text-slate-900 mb-4">Simulator MK1</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">A browser-based, microcycle-level simulator of my original 8-bit breadboard CPU. Inspect register transfers, shared data and address buses, the ALU, and all 48 microcode control signals as the computer executes its own machine code.</p>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">Single-step the hardware, upload your own ROM, or play Snake using the original keypad layout and keyboard arrow keys. No installation required.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <a href="https://0nonymous.github.io/Breadboard-CPU-Simulator/" target="_blank" rel="noopener" class="px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black uppercase tracking-widest rounded-full transition shadow-md flex items-center gap-2"><i class="fa-solid fa-play"></i> Launch Simulator <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="https://github.com/0nonymous/Breadboard-CPU-Simulator" target="_blank" rel="noopener" class="px-5 py-3 bg-white border border-slate-200 hover:border-blue-400 text-slate-900 text-[11px] font-black uppercase tracking-widest rounded-full transition flex items-center gap-2"><i class="fa-brands fa-github text-base"></i> View Source</a>
+                    </div>
+                    <p class="mono text-[10px] text-slate-500 mt-5">Python / PyScript · 8-bit data · 16-bit addressing</p>
+                </div>
+                <a href="https://0nonymous.github.io/Breadboard-CPU-Simulator/" target="_blank" rel="noopener" class="sim-preview block terminal-bg rounded-xl overflow-hidden shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600" aria-label="Launch Simulator MK1 in a new tab">
+                    <div class="flex justify-between items-center p-3 border-b border-slate-800"><span class="mono text-[10px] text-slate-300">SIMULATOR MK1</span><span class="mono text-[10px] text-blue-400">8 × 8 DISPLAY</span></div>
+                    <div class="p-6"><div class="demo-matrix" aria-hidden="true"><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel lit"></span><span class="demo-pixel lit"></span><span class="demo-pixel lit"></span><span class="demo-pixel lit"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel lit"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel lit"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel lit"></span><span class="demo-pixel lit"></span><span class="demo-pixel lit"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel lit"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span><span class="demo-pixel"></span></div><div class="flex justify-center gap-2 mt-5 text-slate-400" aria-hidden="true"><i class="fa-solid fa-arrow-left"></i><i class="fa-solid fa-arrow-up"></i><i class="fa-solid fa-arrow-down"></i><i class="fa-solid fa-arrow-right"></i></div></div>
+                    <div class="p-3 border-t border-slate-800 flex justify-between items-center"><span class="text-[10px] text-slate-400">Illustrative preview · click to run</span><i class="fa-solid fa-arrow-up-right-from-square text-blue-400 text-xs"></i></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
     <section id="snake" class="py-24 px-6 bg-slate-50/50 scroll-mt-20">
         <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-16 items-center">
             <div class="space-y-6">
@@ -351,6 +382,14 @@
                     <h4 class="text-xl font-bold text-slate-900 mt-2">Full-System Port: FPGA SystemVerilog SoC</h4>
                     <p class="text-sm text-slate-500 mt-3 mb-6 leading-relaxed">To transition toward modern design methodologies and eliminate the reliability issues of loose jumper wires across 40+ breadboards, I translated the full computer system—CPU, RAM, ROM, and I/O interfaces—into synthesizable <strong>SystemVerilog</strong> on an FPGA. Running at the matched 250 kHz clock, it successfully executed the exact identical Snake machine code binary.</p>
                     <div class="img-card"><img src="fpga.jpg" onclick="magnify(this)"></div>
+                </div>
+
+                <div class="relative pl-10 border-l-2 border-blue-500">
+                    <div class="absolute -left-[9px] top-0 h-4 w-4 rounded-full bg-white border-4 border-blue-500"></div>
+                    <span class="text-[10px] mono font-bold text-blue-600 uppercase">Phase 08</span>
+                    <h4 class="text-xl font-bold text-slate-900 mt-2">From Hardware to Browser: Simulator MK1</h4>
+                    <p class="text-sm text-slate-500 mt-3 mb-6 leading-relaxed">I modeled the original microcoded computer in Python, separating combinational evaluation from sequential updates and exposing the datapath through an interactive browser interface. The simulator runs the original Snake program and supports custom ROM images, making the architecture accessible without physical hardware or an FPGA.</p>
+                    <a href="#simulator" class="text-[11px] font-black text-blue-600 uppercase tracking-widest hover:text-blue-800">Explore the simulator <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                 </div>
             </div>
         </div>
